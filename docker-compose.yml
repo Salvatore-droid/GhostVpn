@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  ghostvpn-backend:
+    build: ./backend
+    container_name: ghostvpn-backend
+    ports:
+      - "7070:7070"
+    environment:
+      - API_PORT=7070
+      - TOR_SOCKS_PORT=9050
+      - TOR_CTRL_PORT=9051
+    volumes:
+      - tor_data:/tmp/ghostvpn-tor-data
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+
+volumes:
+  tor_data:
